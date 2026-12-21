@@ -4,10 +4,11 @@
 
 ## 选择版本
 
-推荐 **1.3.1**，支持在线网页和本地 HTML 文件。只需启用一个版本。
+推荐 **1.3.2**，支持在线网页和本地 HTML 文件，修复了 Grok 上下滚动时正文字体来回切换的问题。只需启用一个版本。
 
 | 版本 | 适用场景 | 源码 |
 | --- | --- | --- |
+| [安装 1.3.2](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.2.user.js) | 保留 1.3.1 的功能，避免滚动距离变化反复触发字体替换 | [查看](./NotoSansSC-1.3.2.user.js) |
 | [安装 1.3.1](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.1.user.js) | 保留 1.3.0 的字体替换和性能优化，新增本地 `.html` 和 `.htm` 文件支持 | [查看](./NotoSansSC-1.3.1.user.js) |
 | [安装 1.3.0](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.0.user.js) | 沿用 1.2.0 的字体映射，减少大范围样式变化时的重复检查 | [查看](./NotoSansSC-1.3.0.user.js) |
 | [安装 1.2.0](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.2.0.user.js) | 包含 1.1.0 的功能，额外处理 `system-ui`，并跟踪动态加载的内容 | [查看](./NotoSansSC-1.2.0.user.js) |
@@ -21,7 +22,13 @@
 
 所有版本使用相同的脚本名称和命名空间。切换版本时，请确认篡改猴中启用的是目标版本。
 
-## 本地 HTML 文件（1.3.1）
+## 1.3.2 的滚动修复
+
+Grok 滚动时会不断更新以像素表示的滚动距离。旧版会因此移除并重新添加字体标记，导致正文在 Noto Sans SC 和微软雅黑 UI 之间切换。
+
+1.3.2 在比较行内样式时，忽略 `--scroll-area-overflow-x-start`、`--scroll-area-overflow-x-end`、`--scroll-area-overflow-y-start` 和 `--scroll-area-overflow-y-end` 的纯像素值。其他自定义属性和字体声明仍会触发检查。升级后请刷新已打开的网页。
+
+## 本地 HTML 文件（1.3.1 及以上）
 
 1. 在 Chrome 中打开 `chrome://extensions/`，找到篡改猴，进入「详细信息」，开启「允许访问文件网址」。这是扩展级权限。
 2. 用 Chrome 打开本地 `.html` 或 `.htm` 文件，例如 `file:///C:/Docs/demo.html`。已打开的文件刷新后生效。
@@ -36,16 +43,16 @@
 | --- | --- |
 | `"PingFang SC", sans-serif` | 中英文和数字优先使用 Noto Sans SC |
 | `Arial, "Microsoft YaHei", sans-serif` | Arial 能显示的字符继续用 Arial，原本交给微软雅黑的字符优先用 Noto Sans SC |
-| `system-ui, sans-serif` | 1.1.0 保持原样。1.2.0 及后续版本 仅对实测命中微软雅黑 UI 的字符范围优先使用 Noto Sans SC |
+| `system-ui, sans-serif` | 1.1.0 保持原样。1.2.0 及后续版本仅对实测命中微软雅黑 UI 的字符范围优先使用 Noto Sans SC |
 | `Consolas, monospace` | 保留原有的等宽字体顺序 |
 
-## 1.2.0 及后续版本 的匹配范围
+## 1.2.0 及后续版本的匹配范围
 
 `system-ui` 由浏览器和操作系统共同选择实际字体。从 1.2.0 起，脚本使用在中文 Windows、Chrome 159 上实测并与微软雅黑 UI 字体文件核对过的字符范围，在原字体列表的 `system-ui` 前加入受限的 Noto Sans SC 字族。原来的 `system-ui` 仍负责回退。
 
 - 测试环境中，英文字母、数字和常见标点也会匹配微软雅黑 UI，因此它们也会替换。小红书实测中，标题、作者名和点赞数使用 Noto Sans SC，表情仍使用 Segoe UI Emoji。
 - 脚本使用预先测得的范围，无法在运行时逐字读取 Chrome 最终选择的字体。Windows 语言、浏览器版本、已安装字体及组合字符都可能影响结果。Noto Sans SC 缺少字形时，浏览器会继续尝试后续字体。
-- 1.2.0 及后续版本 会检查页面的字体样式并监听元素变化。如果只需要替换明确指定的字体，选 1.1.0 即可。
+- 1.2.0 及后续版本会检查页面的字体样式并监听元素变化。如果只需要替换明确指定的字体，选 1.1.0 即可。
 
 ## 1.3.0 的性能优化
 
