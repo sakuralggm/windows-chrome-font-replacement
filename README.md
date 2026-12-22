@@ -4,10 +4,11 @@
 
 ## 选择版本
 
-推荐 **1.3.3**，支持在线网页和本地 HTML 文件，兼容微信公众号文章中带引号的 `system-ui`。只需启用一个版本。
+推荐 **1.3.4 通用版**，支持在线网页和本地 HTML 文件，减少页面分批加载样式时的字体闪动。只需启用一个版本。
 
 | 版本 | 适用场景 | 源码 |
 | --- | --- | --- |
+| [安装 1.3.4](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.4.user.js) | 通用版，优化字体变量、带引号的字族和分批复查 | [查看](./NotoSansSC-1.3.4.user.js) |
 | [安装 1.3.3](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.3.user.js) | 保留 1.3.2 的滚动修复，识别带单引号或双引号的 `system-ui` | [查看](./NotoSansSC-1.3.3.user.js) |
 | [安装 1.3.2](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.2.user.js) | 保留 1.3.1 的功能，避免滚动距离变化反复触发字体替换 | [查看](./NotoSansSC-1.3.2.user.js) |
 | [安装 1.3.1](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.1.user.js) | 保留 1.3.0 的字体替换和性能优化，新增本地 `.html` 和 `.htm` 文件支持 | [查看](./NotoSansSC-1.3.1.user.js) |
@@ -22,6 +23,14 @@
 3. 刷新已经打开的网页。要恢复原样，在篡改猴中停用该脚本并刷新网页。
 
 所有版本使用相同的脚本名称和命名空间。切换版本时，请确认篡改猴中启用的是目标版本。
+
+## 1.3.4 通用版
+
+- 按可读样式表中的字体依赖关系处理适合替换的 CSS 变量，保留原有字体顺序。无需按网站域名启用。
+- 对带引号的 `"system-ui"` 或 `'system-ui'` 使用本地 FontFace 映射，减少逐段标记。对普通 `system-ui` 保留受字符范围限制的替换规则。
+- 跨域样式等情况仍需检查元素。复查时保留尚未处理的标记，在同一批同步操作内完成当前批次的读取和写回，减少字体短暂切回原样的情况。
+
+在 Windows Chrome 的两次 ChatGPT 消息页加载测试中，跟踪的正文宽度保持稳定。加载历史消息时，页面仍可能调整滚动位置。在线文档的性能收益取决于页面如何指定字体和更新段落。
 
 ## 1.3.3 的字体匹配修复
 
