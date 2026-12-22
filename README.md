@@ -4,10 +4,11 @@
 
 ## 选择版本
 
-推荐 **1.3.2**，支持在线网页和本地 HTML 文件，修复了 Grok 上下滚动时正文字体来回切换的问题。只需启用一个版本。
+推荐 **1.3.3**，支持在线网页和本地 HTML 文件，兼容微信公众号文章中带引号的 `system-ui`。只需启用一个版本。
 
 | 版本 | 适用场景 | 源码 |
 | --- | --- | --- |
+| [安装 1.3.3](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.3.user.js) | 保留 1.3.2 的滚动修复，识别带单引号或双引号的 `system-ui` | [查看](./NotoSansSC-1.3.3.user.js) |
 | [安装 1.3.2](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.2.user.js) | 保留 1.3.1 的功能，避免滚动距离变化反复触发字体替换 | [查看](./NotoSansSC-1.3.2.user.js) |
 | [安装 1.3.1](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.1.user.js) | 保留 1.3.0 的字体替换和性能优化，新增本地 `.html` 和 `.htm` 文件支持 | [查看](./NotoSansSC-1.3.1.user.js) |
 | [安装 1.3.0](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.0.user.js) | 沿用 1.2.0 的字体映射，减少大范围样式变化时的重复检查 | [查看](./NotoSansSC-1.3.0.user.js) |
@@ -21,6 +22,12 @@
 3. 刷新已经打开的网页。要恢复原样，在篡改猴中停用该脚本并刷新网页。
 
 所有版本使用相同的脚本名称和命名空间。切换版本时，请确认篡改猴中启用的是目标版本。
+
+## 1.3.3 的字体匹配修复
+
+部分微信公众号文章在不同段落使用不同的字体列表。例如，后半段可能将 `"system-ui"` 放在 `"PingFang SC"` 前面。在测试用的 Windows Chrome 环境中，这种写法会优先命中微软雅黑 UI，旧版脚本会漏掉这些段落。
+
+1.3.3 同时识别 `system-ui`、`"system-ui"` 和 `'system-ui'`，只匹配完整字族名。脚本沿用原有的字符范围和字重映射，排在目标字族之前的字体仍然优先。
 
 ## 1.3.2 的滚动修复
 
