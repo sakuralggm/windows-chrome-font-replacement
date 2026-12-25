@@ -4,10 +4,11 @@
 
 ## 选择版本
 
-推荐 **1.3.4 通用版**，支持在线网页和本地 HTML 文件，减少页面分批加载样式时的字体闪动。只需启用一个版本。
+推荐 **1.3.5**，支持在线网页和本地 HTML 文件，保留 1.3.4 的防闪动优化。只需启用一个版本。
 
 | 版本 | 适用场景 | 源码 |
 | --- | --- | --- |
+| [安装 1.3.5](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.5.user.js) | `-apple-system` 和 `system-ui` 共用替换规则 | [查看](./NotoSansSC-1.3.5.user.js) |
 | [安装 1.3.4](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.4.user.js) | 通用版，优化字体变量、带引号的字族和分批复查 | [查看](./NotoSansSC-1.3.4.user.js) |
 | [安装 1.3.3](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.3.user.js) | 保留 1.3.2 的滚动修复，识别带单引号或双引号的 `system-ui` | [查看](./NotoSansSC-1.3.3.user.js) |
 | [安装 1.3.2](https://raw.githubusercontent.com/sakuralggm/windows-chrome-font-replacement/main/NotoSansSC-1.3.2.user.js) | 保留 1.3.1 的功能，避免滚动距离变化反复触发字体替换 | [查看](./NotoSansSC-1.3.2.user.js) |
@@ -23,6 +24,12 @@
 3. 刷新已经打开的网页。要恢复原样，在篡改猴中停用该脚本并刷新网页。
 
 所有版本使用相同的脚本名称和命名空间。切换版本时，请确认篡改猴中启用的是目标版本。
+
+## 1.3.5 的系统字体映射
+
+在 Windows Chrome 中，`-apple-system` 和 `system-ui` 使用相同的 Noto Sans SC 字符范围和字重映射。脚本直接为 `-apple-system` 注册本地字体，支持带引号和不带引号的写法，无需额外扫描页面。范围之外的字符仍按网页原来的字体列表回退。
+
+例如 `TwitterChirp, -apple-system, Arial, sans-serif` 会优先使用 TwitterChirp 能显示的字形，再按上述规则匹配 Noto Sans SC。此规则适用于所有匹配的网页，不根据语言标签区分中日文，因此也可能改变日文中的汉字和假名。
 
 ## 1.3.4 通用版
 
